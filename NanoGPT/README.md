@@ -1,4 +1,4 @@
-# Simple-NanoGPT
+# NanoGPT
 
 A minimal PyTorch setup for pretraining a ~124M-parameter GPT-style model on
 [FineWeb](https://huggingface.co/datasets/kjj0/fineweb100B-gpt2) with **AdamW** or
