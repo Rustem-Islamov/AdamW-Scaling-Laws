@@ -1,0 +1,47 @@
+# =====================
+project: "bst-experiment"
+entity: "wandb_entity"
+run: "bst-162M-20B"
+# =====================
+# Data
+# =====================
+data_dir: data/fineweb100B
+
+# =====================
+# Optimization / training (BST at T = 20B tokens)
+# =====================
+batch_size: 688
+device_batch_size: 2
+sequence_length: 1024
+max_steps: 28388
+warmup_steps: 2839
+cooldown_frac: 0.2
+min_lr_ratio: 0.1
+
+# =====================
+# Evaluation / logging
+# =====================
+val_loss_every: 354
+val_tokens: 2097152
+final_val_tokens: 209715200
+
+# =====================
+# Model architecture
+# =====================
+n_layer: 12
+n_head: 12
+n_embd: 768
+gradient_checkpointing: false
+
+# =====================
+# AdamW optimizer
+# =====================
+lr: 2.19116e-2
+weight_decay: 4.32871e-5          # BST: 1e-4 * (N / N_162M)^(-1/2) * (T / T0)^(-1/3)
+beta1: 0.9
+beta2: 0.95
+eps: 1.0e-14
+grad_clip: 1.0
+
+seed: 1337
+data_seed: 42
