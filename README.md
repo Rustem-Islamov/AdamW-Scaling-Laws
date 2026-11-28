@@ -4,9 +4,9 @@ Code for studying optimizer hyperparameters and scaling in GPT-style language
 model pretraining on GPT-2-tokenized FineWeb. The repository contains two
 independent training codebases:
 
-| Directory | Purpose | Model and optimizers |
+| Directory | Purpose | Model and optimizer |
 |---|---|---|
-| [NanoGPT](NanoGPT/) | Hyperparameter studies with a compact GPT baseline | Approximately 124M parameters; AdamW or Scion |
+| [NanoGPT](NanoGPT/) | Hyperparameter studies with a compact GPT baseline | Approximately 124M parameters; AdamW |
 | [Peri-LN](Peri-LN/) | Width, depth, and token-budget scaling with BST hyperparameter transfer | Peri-LN GPT models from 162M to 1.39B parameters; AdamW |
 
 Each directory has its own requirements, configuration, data preparation script,
@@ -19,9 +19,7 @@ configuration and data paths are relative to the working directory.
 .
 ├── NanoGPT/
 │   ├── train_gpt_adamw.py
-│   ├── train_gpt_scion.py
-│   ├── optimizers/scion.py
-│   ├── configs/                 # AdamW and Scion configurations
+│   ├── configs/adamw.yaml      # AdamW configuration
 │   ├── data/cached_fineweb100B.py
 │   ├── utils/                  # Model, sharded loader, configuration helpers
 │   ├── requirements.txt
@@ -57,8 +55,6 @@ accumulation, bf16 autocast, and `torch.compile`.
 - **AdamW:** separate hidden and embedding parameter groups. Embedding learning
   rates are multiplied by `emb_lr_ratio`, and their weight decay is divided by
   that ratio to keep the effective per-step decay equal across groups.
-- **Scion:** spectral-norm updates for hidden matrices and sign-norm updates for
-  embeddings, with independently configurable learning rates and norm scales.
 - **Schedule:** configurable linear warmup, a constant phase, and linear warmdown.
 - **Default budget:** `5100 * 512 * 1024`, approximately 2.67B training tokens.
 
@@ -71,9 +67,8 @@ python -m pip install -r requirements.txt
 # Download approximately 3B training tokens plus the validation shard.
 python data/cached_fineweb100B.py 31
 
-# Run either optimizer on one GPU.
+# Run AdamW training on one GPU.
 torchrun --standalone --nproc_per_node=1 train_gpt_adamw.py --config=configs/adamw.yaml
-torchrun --standalone --nproc_per_node=1 train_gpt_scion.py --config=configs/scion.yaml
 ```
 
 Data remains in header-bearing `fineweb_train_*.bin` and `fineweb_val_*.bin`
@@ -156,4 +151,4 @@ included in this repository.
   its README identifies the codebase as BST-CoScale. Its
   [MIT license](Peri-LN/LICENSE) is preserved in that directory.
 
-The imported source files and their documentation are preserved as supplied.
+Each codebase retains its source attribution and documentation.
